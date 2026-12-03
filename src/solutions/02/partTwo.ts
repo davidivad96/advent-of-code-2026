@@ -1,5 +1,3 @@
 import { Input } from ".";
 
-export const partTwo = (input: Input) => {
-  return 0;
-};
+export const partTwo = (input: Input) => input.length * 6 - 5;

@@ -17,30 +17,30 @@ function* genCombinations(
   }
 }
 
-const apply = (current: number, operation: Operation): number => {
+export const apply = (value: number, operation: Operation): number => {
   switch (operation.type) {
     case OperationType.APPEND: {
-      return +`${current || ""}${operation.number}`;
+      return +`${value || ""}${operation.number}`;
     }
     case OperationType.MULTIPLY: {
-      return +current * operation.number;
+      return +value * operation.number;
     }
     case OperationType.DIVIDE: {
-      return Math.floor(+current / operation.number);
+      return Math.floor(+value / operation.number);
     }
     case OperationType.REPLACE: {
-      return +current
+      return +value
         .toString()
         .replaceAll(operation.numberA.toString(), operation.numberB.toString());
     }
     case OperationType.OCT: {
-      return +current.toString(8);
+      return +value.toString(8);
     }
     case OperationType.BKSP: {
-      return +current.toString().slice(0, -1);
+      return +value.toString().slice(0, -1);
     }
     default:
-      return current;
+      return value;
   }
 };
 

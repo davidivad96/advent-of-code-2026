@@ -10,20 +10,13 @@ export enum OperationType {
   BKSP = "bksp",
 }
 
-export type OperationZero = {
-  type: OperationType;
-};
-export type OperationOne = {
-  type: OperationType;
-  number: number;
-};
-export type OperationTwo = {
-  type: OperationType;
-  numberA: number;
-  numberB: number;
-};
-
-export type Operation = OperationZero | OperationOne | OperationTwo;
+export type Operation =
+  | { type: OperationType.APPEND; number: number }
+  | { type: OperationType.MULTIPLY; number: number }
+  | { type: OperationType.DIVIDE; number: number }
+  | { type: OperationType.REPLACE; numberA: number; numberB: number }
+  | { type: OperationType.OCT }
+  | { type: OperationType.BKSP };
 
 export type Input = Operation[];
 

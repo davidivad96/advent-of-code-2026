@@ -3,7 +3,11 @@ import { Input } from ".";
 const MIN_LENGTH = 2;
 const MAX_LENGTH = 8;
 
-function* genBarcodes(characters: string[], n: number, current: string = "") {
+function* genBarcodes(
+  characters: string[],
+  n: number,
+  current: string = "",
+): Generator<string> {
   if (current.length === n) {
     yield current;
     return;
@@ -38,4 +42,4 @@ const calculate = (barcode: string) => {
 };
 
 export const partOne = (input: Input) =>
-  input.reduce((sum, curr) => sum + calculate(curr), 0);
+  input.reduce((sum, curr) => sum + calculate(curr)!, 0);

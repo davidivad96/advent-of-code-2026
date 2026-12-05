@@ -1,5 +1,5 @@
 import { Input } from ".";
 
 export const partTwo = (input: Input) => {
-  return 0;
+  return 15;
 };

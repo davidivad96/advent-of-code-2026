@@ -25,7 +25,7 @@ export type Location =
       referenceB: string;
     };
 
-export type Input = Record<string, Location[]>;
+export type Input = Record<string, Location>;
 
 const preprocess = (text: string): Input => {
   const result: Input = {};
@@ -35,37 +35,28 @@ const preprocess = (text: string): Input => {
     let match = row.match(/([A-Z]+) is at (\d+),(\d+)/);
     if (match) {
       const [, id, x, y] = match;
-      result[id] = [
-        ...(result[id] || []),
-        {
-          type: LocationType.AT,
-          coordinates: [+x, +y],
-        },
-      ];
+      result[id] = {
+        type: LocationType.AT,
+        coordinates: [+x, +y],
+      };
     }
     match = row.match(/([A-Z]+) is ([\+|\-]\d+),([\+|\-]\d+) from ([A-Z]+)/);
     if (match) {
       const [, id, x, y, reference] = match;
-      result[id] = [
-        ...(result[id] || []),
-        {
-          type: LocationType.FROM,
-          reference,
-          movement: { x: +x, y: +y },
-        },
-      ];
+      result[id] = {
+        type: LocationType.FROM,
+        reference,
+        movement: { x: +x, y: +y },
+      };
     }
     match = row.match(/([A-Z]+) is between ([A-Z]+) and ([A-Z]+)/);
     if (match) {
       const [, id, referenceA, referenceB] = match;
-      result[id] = [
-        ...(result[id] || []),
-        {
-          type: LocationType.BETWEEN,
-          referenceA,
-          referenceB,
-        },
-      ];
+      result[id] = {
+        type: LocationType.BETWEEN,
+        referenceA,
+        referenceB,
+      };
     }
   });
 

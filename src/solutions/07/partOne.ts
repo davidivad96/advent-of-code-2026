@@ -1,38 +1,30 @@
 import { Coordinates, Input, LocationType } from ".";
 
-const calculateCoordinates = (id: string, input: Input): Coordinates => {
-  const locations = input[id];
+export const calculateCoordinates = (id: string, input: Input): Coordinates => {
+  const location = input[id];
 
-  const atLocation = locations.find(
-    (location) => location.type === LocationType.AT,
-  );
-  if (atLocation) return atLocation.coordinates;
-
-  const fromLocation = locations.find(
-    (location) => location.type === LocationType.FROM,
-  );
-  if (fromLocation) {
-    const {
-      reference,
-      movement: { x, y },
-    } = fromLocation;
-    const [x0, y0] = calculateCoordinates(reference, input);
-    return [x0 + x, y0 + y];
+  switch (location.type) {
+    case LocationType.AT:
+      return location.coordinates;
+    case LocationType.FROM: {
+      const {
+        reference,
+        movement: { x, y },
+      } = location;
+      const [x0, y0] = calculateCoordinates(reference, input);
+      return [x0 + x, y0 + y];
+    }
+    case LocationType.BETWEEN: {
+      const { referenceA, referenceB } = location;
+      const [[xA, yA], [xB, yB]] = [
+        calculateCoordinates(referenceA, input),
+        calculateCoordinates(referenceB, input),
+      ];
+      return [(xA + xB) / 2, (yA + yB) / 2];
+    }
+    default:
+      throw new Error(`Unable to calculate coordinates for ${id}`);
   }
-
-  const betweenLocation = locations.find(
-    (location) => location.type === LocationType.BETWEEN,
-  );
-  if (betweenLocation) {
-    const { referenceA, referenceB } = betweenLocation;
-    const [[xA, yA], [xB, yB]] = [
-      calculateCoordinates(referenceA, input),
-      calculateCoordinates(referenceB, input),
-    ];
-    return [(xA + xB) / 2, (yA + yB) / 2];
-  }
-
-  throw new Error(`Unable to calculate coordinates for ${id}`);
 };
 
 export const partOne = (input: Input) =>

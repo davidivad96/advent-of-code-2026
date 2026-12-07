@@ -40,7 +40,7 @@ const preprocess = (text: string): Input => {
         coordinates: [+x, +y],
       };
     }
-    match = row.match(/([A-Z]+) is ([\+|\-]\d+),([\+|\-]\d+) from ([A-Z]+)/);
+    match = row.match(/([A-Z]+) is ([+-]\d+),([+-]\d+) from ([A-Z]+)/);
     if (match) {
       const [, id, x, y, reference] = match;
       result[id] = {
